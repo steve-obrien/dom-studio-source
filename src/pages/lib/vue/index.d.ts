@@ -309,6 +309,10 @@ export interface AiInputMediaAttachment {
 	 * Display filename.
 	 */
 	name: string;
+	/**
+	 * Image preview shown instead of a file chip.
+	 */
+	thumbnailUrl?: string;
 }
 /**
  * An available execution setting.
@@ -9658,6 +9662,11 @@ export interface DomAiInputProps {
 	 * @default false
 	 */
 	allowEmptySubmit?: boolean;
+	/**
+	 * File types the picker, drop and paste accept, such as image/*. Empty accepts any file.
+	 * @default ''
+	 */
+	accept?: string;
 	/**
 	 * Emitted when the prompt, files, model, or execution settings change.
 	 */

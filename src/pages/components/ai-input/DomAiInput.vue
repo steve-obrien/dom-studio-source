@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import DomTextareaComposer from '../../forms/textarea-composer/DomTextareaComposer.vue';
 import DomDropdown from '../dropdown/DomDropdown.vue';
 import DomIconButton from '../icon-button/DomIconButton.vue';
@@ -13,6 +13,7 @@ import AiModelPicker from './AiModelPicker.vue';
  * @typedef {object} AiInputMediaAttachment A library file reference.
  * @property {string} id Stable identifier used by the host to resolve the file.
  * @property {string} name Display filename.
+ * @property {string} [thumbnailUrl] Image preview shown instead of a file chip.
  */
 
 /**
@@ -74,7 +75,7 @@ defineOptions({
 	__doc: {
 		name: 'AI Input',
 		tag: '<DomAiInput>',
-		description: 'Compose a prompt with files and choose a model with its supported workflow modes, reasoning efforts, and speeds.',
+		description: 'Compose a prompt with files, dropped or pasted images, and choose a model with its supported workflow modes, reasoning efforts, and speeds.',
 		icon: 'M5 6h14v10H9l-4 3V6Zm7 2v6m-3-3h6',
 		nav: { section: 'ai' },
 		order: 15,
@@ -91,6 +92,7 @@ defineOptions({
 			{ keys: 'Enter', action: 'Send from the editor. When submitOnEnter is false, insert a newline.' },
 			{ keys: 'Shift + Enter', action: 'Insert a newline. When submitOnEnter is false, send from the editor.' },
 			{ keys: 'Escape', action: 'Dismiss the workflow menu, model picker, or Features view.' },
+			{ keys: 'Cmd/Ctrl + V', action: 'Paste copied files, such as a screenshot, as attachments. Pasted text stays in the prompt.' },
 		],
 	},
 });
@@ -154,10 +156,13 @@ const props = defineProps({
 	submitting: { type: Boolean, default: false, _edit: { description: 'Show progress and disable submission and toolbar controls while sending.' } },
 	submitDisabled: { type: Boolean, default: false, _edit: { description: 'Disable sending while the host is preparing the request.' } },
 	allowEmptySubmit: { type: Boolean, default: false, _edit: { description: 'Allow sending when the host supplies content outside the draft, such as a voice recording.' } },
+	accept: { type: String, default: '', _edit: { description: 'File types the picker, drop and paste accept, such as image/*. Empty accepts any file.' } },
 });
 const emit = defineEmits(['update:modelValue', 'submit']);
 
 const fileInput = ref(null);
+const dragging = ref(false);
+const previews = new Map();
 const autoModel = computed(() => ({ id: 'auto', label: 'Auto', description: 'Let the app choose the model.', features: props.autoFeatures }));
 const modes = [
 	{ value: 'plan', label: 'Plan' },
@@ -197,9 +202,13 @@ const featureControls = computed(() => [
 const attachments = computed(() => props.modelValue.attachments ?? []);
 const media = computed(() => props.modelValue.media ?? []);
 const attachmentItems = computed(() => [
-	...attachments.value.map((file, index) => ({ key: `local:${index}`, source: 'attachments', index, name: file.name })),
-	...media.value.map((file, index) => ({ key: `media:${file.id}`, source: 'media', index, name: file.name })),
+	...attachments.value.map((file, index) => ({ key: `local:${index}`, source: 'attachments', index, name: file.name, thumbnailUrl: preview(file) })),
+	...media.value.map((file, index) => ({ key: `media:${file.id}`, source: 'media', index, name: file.name, thumbnailUrl: file.thumbnailUrl })),
 ]);
+
+// Release previews of files the draft no longer holds, whether removed here or cleared by the host.
+watch(attachments, (current) => releasePreviews(new Set(current)));
+onBeforeUnmount(() => releasePreviews(new Set()));
 const controlsDisabled = computed(() => props.disabled || props.submitting);
 const trailingModel = computed(() => props.modelPlacement === 'trailing');
 const pickerHasFeatures = computed(() => Boolean(featureControls.value.length || (showPickerMode.value && missingMode.value)));
@@ -271,6 +280,106 @@ function selectWorkflow({ value }, close) {
 }
 
 /**
+ * Returns a cached object URL for an image file so the composer can show it.
+ *
+ * @param {File} file Local attachment.
+ * @returns {string | undefined} Preview URL for images, otherwise undefined.
+ */
+function preview(file) {
+	if (!file.type?.startsWith('image/') || typeof URL.createObjectURL !== 'function') return undefined;
+	if (!previews.has(file)) previews.set(file, URL.createObjectURL(file));
+	return previews.get(file);
+}
+
+/**
+ * Revokes object URLs for files that are no longer attached.
+ *
+ * @param {Set<File>} keep Files still in the draft.
+ * @returns {void}
+ */
+function releasePreviews(keep) {
+	for (const [file, url] of previews) {
+		if (keep.has(file)) continue;
+		URL.revokeObjectURL(url);
+		previews.delete(file);
+	}
+}
+
+/**
+ * Checks a file against the comma-separated `accept` list, as the native picker does.
+ *
+ * @param {File} file Candidate file.
+ * @returns {boolean} Whether the composer takes the file.
+ */
+function accepts(file) {
+	const rules = props.accept.split(',').map((rule) => rule.trim().toLowerCase()).filter(Boolean);
+	if (!rules.length) return true;
+	const name = file.name.toLowerCase();
+	const type = (file.type || '').toLowerCase();
+	return rules.some((rule) => rule.startsWith('.') ? name.endsWith(rule) : rule.endsWith('/*') ? type.startsWith(rule.slice(0, -1)) : type === rule);
+}
+
+/**
+ * Appends accepted files to the draft's local attachments.
+ *
+ * @param {File[]} files Files picked, dropped, or pasted.
+ * @returns {boolean} Whether any file was added.
+ */
+function attach(files) {
+	const accepted = files.filter(accepts);
+	if (controlsDisabled.value || !accepted.length) return false;
+	updateDraft({ attachments: [...attachments.value, ...accepted] });
+	return true;
+}
+
+/**
+ * Marks the composer as a drop target while files are dragged over it.
+ *
+ * @param {DragEvent} event Native drag event.
+ * @returns {void}
+ */
+function dragOver(event) {
+	if (controlsDisabled.value || !event.dataTransfer?.types.includes('Files')) return;
+	event.preventDefault();
+	event.dataTransfer.dropEffect = 'copy';
+	dragging.value = true;
+}
+
+/**
+ * Clears the drop highlight once the pointer leaves the composer itself.
+ *
+ * @param {DragEvent} event Native drag event.
+ * @returns {void}
+ */
+function dragLeave(event) {
+	if (!event.currentTarget.contains(event.relatedTarget)) dragging.value = false;
+}
+
+/**
+ * Attaches files dropped on the composer.
+ *
+ * @param {DragEvent} event Native drop event.
+ * @returns {void}
+ */
+function drop(event) {
+	dragging.value = false;
+	if (!event.dataTransfer?.files.length) return;
+	event.preventDefault();
+	attach(Array.from(event.dataTransfer.files));
+}
+
+/**
+ * Attaches pasted files, such as a copied screenshot, and leaves text pastes to the editor.
+ *
+ * @param {ClipboardEvent} event Native paste event.
+ * @returns {void}
+ */
+function paste(event) {
+	const files = Array.from(event.clipboardData?.files ?? []);
+	if (files.length && attach(files)) event.preventDefault();
+}
+
+/**
  * Opens the native picker during the user's Add files action.
  *
  * @returns {void}
@@ -289,7 +398,7 @@ function addFiles(event) {
 	const input = event.currentTarget;
 	const files = Array.from(input.files ?? []);
 	input.value = '';
-	if (!controlsDisabled.value && files.length) updateDraft({ attachments: [...attachments.value, ...files] });
+	attach(files);
 }
 
 /**
@@ -323,7 +432,14 @@ function submit(text) {
 </script>
 
 <template>
-	<div class="min-w-0">
+	<div
+		class="min-w-0 rounded-xl"
+		:class="dragging && 'ring-2 ring-ring/60 ring-offset-2 ring-offset-canvas'"
+		@dragover="dragOver"
+		@dragleave="dragLeave"
+		@drop="drop"
+		@paste="paste"
+	>
 		<DomTextareaComposer
 			:model-value="modelValue.text ?? ''"
 			:placeholder="placeholder"
@@ -341,21 +457,26 @@ function submit(text) {
 			@submit="submit"
 		>
 			<template v-if="attachmentItems.length" #attachments>
+				<template v-for="file in attachmentItems" :key="file.key">
+				<div v-if="file.thumbnailUrl" class="relative size-16 shrink-0 overflow-hidden rounded-lg border border-border bg-secondary/50">
+					<img :src="file.thumbnailUrl" :alt="file.name" :title="file.name" class="size-full object-cover" draggable="false" />
+					<DomIconButton :label="`Remove ${file.name}`" size="xs" icon="m6 6 12 12M18 6 6 18" class="absolute right-0.5 top-0.5 rounded-full bg-canvas/90 shadow-sm" :disabled="controlsDisabled" @click="removeFile(file)" />
+				</div>
 				<div
-					v-for="file in attachmentItems"
-					:key="file.key"
+					v-else
 					class="flex min-w-0 max-w-full items-center gap-1.5 rounded-lg border border-border bg-secondary/50 py-1 pl-2.5 pr-1"
 				>
 					<svg viewBox="0 0 24 24" class="size-4 shrink-0 text-muted-fg" fill="none" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
 					<span class="min-w-0 truncate text-xs font-medium" :title="file.name">{{ file.name }}</span>
 					<DomIconButton :label="`Remove ${file.name}`" size="xs" icon="m6 6 12 12M18 6 6 18" :disabled="controlsDisabled" @click="removeFile(file)" />
 				</div>
+				</template>
 			</template>
 
 			<template #leading="{ disabled: toolbarDisabled }">
 				<div class="flex w-full min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1">
 					<slot name="add" :disabled="toolbarDisabled">
-						<input ref="fileInput" type="file" multiple hidden :disabled="toolbarDisabled" @change="addFiles" />
+						<input ref="fileInput" type="file" multiple hidden :accept="accept || undefined" :disabled="toolbarDisabled" @change="addFiles" />
 						<DomIconButton label="Add files" title="Add files" :disabled="toolbarDisabled" @click="openFiles" />
 					</slot>
 					<DomDropdown
