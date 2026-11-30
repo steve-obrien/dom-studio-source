@@ -128,6 +128,9 @@ function resetPicker() {
 							<input
 								v-model="query"
 								type="search"
+								autocomplete="off"
+								data-1p-ignore
+								data-lpignore="true"
 								data-autofocus
 								aria-label="Search models"
 								placeholder="Search models"

@@ -99,7 +99,10 @@ const rows = computed(() => props.rows);
 const maxRows = computed(() => props.maxRows);
 const text = computed(() => String(field.value.value ?? ''));
 const markdownEditor = ref(null);
+/** Password managers (Apple Passwords, 1Password, LastPass, Dashlane, Bitwarden) skip a message box. */
+const NO_AUTOFILL = { autocomplete: 'off', 'data-1p-ignore': '', 'data-lpignore': 'true', 'data-form-type': 'other', 'data-bwignore': '' };
 const editorAttributes = computed(() => ({
+	...NO_AUTOFILL,
 	id: field.id.value,
 	'aria-invalid': field.invalid.value || undefined,
 	'aria-describedby': field.describedBy.value || undefined,
