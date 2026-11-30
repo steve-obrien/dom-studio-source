@@ -40,7 +40,7 @@ const doc = DomAiInput.__doc;
 
 			<DocSection id="sliding-stack" title="Sliding stack and workflow layouts">
 				<p class="max-w-3xl text-sm leading-7 text-muted-fg">
-					Use the plus button to add local files. Open the model picker to see its features, then send a prompt to inspect the request.
+					Use the plus button, drag files onto the prompt, or paste a screenshot to attach files. Images show as thumbnails. Open the model picker to see its features, then send a prompt to inspect the request.
 					The OpenAI, Anthropic, and Google entries are sample catalogue data. Files and prompts stay in this page.
 				</p>
 				<Example :source="composerVariantsSource" filename="ComposerVariants.vue">

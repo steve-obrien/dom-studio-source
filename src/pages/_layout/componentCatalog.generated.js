@@ -20,7 +20,7 @@ export const componentCatalog = [
 		"doc": {
 			"name": "AI Input",
 			"tag": "<DomAiInput>",
-			"description": "Compose a prompt with files and choose a model with its supported workflow modes, reasoning efforts, and speeds.",
+			"description": "Compose a prompt with files, dropped or pasted images, and choose a model with its supported workflow modes, reasoning efforts, and speeds.",
 			"icon": "M5 6h14v10H9l-4 3V6Zm7 2v6m-3-3h6",
 			"nav": {
 				"section": "ai"
@@ -67,6 +67,10 @@ export const componentCatalog = [
 				{
 					"keys": "Escape",
 					"action": "Dismiss the workflow menu, model picker, or Features view."
+				},
+				{
+					"keys": "Cmd/Ctrl + V",
+					"action": "Paste copied files, such as a screenshot, as attachments. Pasted text stays in the prompt."
 				}
 			]
 		},
