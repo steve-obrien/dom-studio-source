@@ -439,6 +439,20 @@ export interface AiInputRequest {
 	 */
 	speed?: string;
 }
+export interface DockPanelOptions {
+	/**
+	 * Visible panel title.
+	 */
+	title?: string;
+	/**
+	 * Initial docked width or height in pixels.
+	 */
+	size?: number;
+	/**
+	 * Minimum expanded docked width or height in pixels.
+	 */
+	minSize?: number;
+}
 export interface DataGridColumn {
 	/**
 	 * Stable column id. It can match a row property, or identify a display-only column such as actions.
@@ -3161,6 +3175,14 @@ export interface DomSplitterPanelProps {
 	 */
 	handleSize?: number;
 	/**
+	 * Override the leading handle hit area in pixels. Use 0 to hide the handle.
+	 */
+	startHandleSize?: number;
+	/**
+	 * Override the trailing handle hit area in pixels. Use 0 to hide the handle.
+	 */
+	endHandleSize?: number;
+	/**
 	 * Join adjacent panes with a one-pixel divider while keeping the full handle hit area.
 	 * @default false
 	 */
@@ -3220,6 +3242,44 @@ export interface DomSplitterPanelSlots {
 	[name: string]: ((...args: Array<any>) => any) | undefined;
 }
 export declare const DomSplitterPanel: DomComponent<DomSplitterPanelProps, DomSplitterPanelSlots>;
+
+export interface DomDockLayoutProps {
+	/**
+	 * Optional settings keyed by left, right, or bottom. Each accepts title, size, and minSize. A named slot enables its dock.
+	 * @default {}
+	 */
+	panels?: Partial<Record<'left' | 'right' | 'bottom', DockPanelOptions>>;
+	/**
+	 * Minimum workspace width in pixels.
+	 * @default 280
+	 */
+	minWorkspaceWidth?: number;
+	/**
+	 * Minimum workspace height in pixels.
+	 * @default 180
+	 */
+	minWorkspaceHeight?: number;
+}
+export interface DomDockLayoutSlots {
+	/**
+	 * Central workspace content.
+	 */
+	default?: (props: any) => any;
+	/**
+	 * Content for an optional left dock.
+	 */
+	left?: (props: any) => any;
+	/**
+	 * Content for an optional right dock.
+	 */
+	right?: (props: any) => any;
+	/**
+	 * Content for an optional bottom dock.
+	 */
+	bottom?: (props: any) => any;
+	[name: string]: ((...args: Array<any>) => any) | undefined;
+}
+export declare const DomDockLayout: DomComponent<DomDockLayoutProps, DomDockLayoutSlots>;
 
 /** StepperItem, StepperChangePayload, StepperSlotPayload payload types are exported from this module. */
 export interface DomStepperProps {

@@ -86,6 +86,14 @@ const props = defineProps({
 		default: 8,
 		_edit: { description: 'Splitter handle hit area in pixels.' },
 	},
+	startHandleSize: {
+		type: Number,
+		_edit: { description: 'Override the leading handle hit area in pixels. Use 0 to hide the handle.' },
+	},
+	endHandleSize: {
+		type: Number,
+		_edit: { description: 'Override the trailing handle hit area in pixels. Use 0 to hide the handle.' },
+	},
 	flush: {
 		type: Boolean,
 		default: false,
@@ -133,8 +141,10 @@ const isReversed = computed(() => props.reverse && !isVertical.value);
 const resizeCursor = computed(() => isVertical.value ? 'row-resize' : 'col-resize');
 const startCollapsed = computed(() => props.startCollapsible && startPx.value === 0);
 const endCollapsed = computed(() => props.endCollapsible && endPx.value === 0);
-const flushDivider = computed(() => props.flush && props.handleSize > 0);
-const handleTrack = computed(() => flushDivider.value ? 1 : props.handleSize);
+const startHitSize = computed(() => props.startHandleSize ?? props.handleSize);
+const endHitSize = computed(() => props.endHandleSize ?? props.handleSize);
+const startTrackSize = computed(() => props.flush ? Math.min(1, startHitSize.value) : startHitSize.value);
+const endTrackSize = computed(() => props.flush ? Math.min(1, endHitSize.value) : endHitSize.value);
 const rootClass = computed(() => [
 	'grid min-h-0',
 	isVertical.value ? 'overflow-y-auto' : 'overflow-x-auto',
@@ -144,7 +154,7 @@ const handleBaseClass = computed(() => [
 	isVertical.value
 		? 'min-w-0 cursor-row-resize items-center justify-center'
 		: 'min-h-0 cursor-col-resize items-stretch justify-center',
-	flushDivider.value && [
+	props.flush && [
 		'relative z-10 bg-border after:absolute',
 		isVertical.value
 			? 'after:inset-x-0 after:top-1/2 after:h-(--splitter-hit-size) after:-translate-y-1/2'
@@ -156,23 +166,21 @@ const defaultIndicatorClass = computed(() => [
 	isVertical.value ? 'mx-auto h-0.5 w-10' : 'my-auto h-10 w-0.5',
 ]);
 const gridStyle = computed(() => {
-	const handle = handleTrack.value;
+	const startHandle = startTrackSize.value;
+	const endHandle = endTrackSize.value;
 	const tracks = hasEnd.value
-		? `${startPx.value}px ${handle}px minmax(${props.minMain}px, 1fr) ${handle}px ${endPx.value}px`
-		: `${startPx.value}px ${handle}px minmax(${props.minMain}px, 1fr)`;
+		? `${startPx.value}px ${startHandle}px minmax(${props.minMain}px, 1fr) ${endHandle}px ${endPx.value}px`
+		: `${startPx.value}px ${startHandle}px minmax(${props.minMain}px, 1fr)`;
 	const minStart = startCollapsed.value ? 0 : minimumPaneSize('start');
 	const minEnd = endCollapsed.value ? 0 : minimumPaneSize('end');
-	const minSize = `${minStart + props.minMain + handle + (hasEnd.value ? minEnd + handle : 0)}px`;
-	const hitSize = flushDivider.value ? `${props.handleSize}px` : undefined;
+	const minSize = `${minStart + props.minMain + startHandle + (hasEnd.value ? minEnd + endHandle : 0)}px`;
 
 	if (isVertical.value) return {
-		'--splitter-hit-size': hitSize,
 		gridTemplateRows: tracks,
 		minHeight: minSize,
 	};
 
 	return {
-		'--splitter-hit-size': hitSize,
 		direction: isReversed.value ? 'rtl' : undefined,
 		gridTemplateColumns: tracks,
 		minWidth: minSize,
@@ -184,7 +192,7 @@ watch(() => props.endSize, (value) => syncSizeProp('end', value));
 watch([isVertical, isReversed, () => props.startCollapsible, () => props.endCollapsible], () => endResize());
 watch([
 	isVertical, hasEnd, () => props.minStart, () => props.minMain, () => props.minEnd,
-	() => props.startCollapsible, () => props.endCollapsible, handleTrack,
+	() => props.startCollapsible, () => props.endCollapsible, startTrackSize, endTrackSize,
 ], syncSizesToBounds, { flush: 'post' });
 
 onMounted(() => {
@@ -386,7 +394,7 @@ function minimumPaneSize(pane) {
 function maxPaneSize(pane) {
 	if (!panelExtent.value) return Infinity;
 	const otherSize = pane === 'end' ? startPx.value : (hasEnd.value ? endPx.value : 0);
-	const reserved = props.minMain + otherSize + handleTrack.value * (hasEnd.value ? 2 : 1);
+	const reserved = props.minMain + otherSize + startTrackSize.value + (hasEnd.value ? endTrackSize.value : 0);
 	return Math.max(minimumPaneSize(pane), panelExtent.value - reserved);
 }
 
@@ -467,12 +475,13 @@ function clamp(value, min, max) {
 		</section>
 
 		<component
+			v-show="startHitSize > 0"
 			:is="startCollapsible ? 'div' : 'button'"
 			:type="startCollapsible ? undefined : 'button'"
 			:role="startCollapsible ? 'separator' : undefined"
 			:tabindex="startCollapsible ? 0 : undefined"
 			:class="[handleBaseClass, handleClass, isDragging('start') && activeHandleClass]"
-			:style="trackStyle(2)"
+			:style="[trackStyle(2), { '--splitter-hit-size': `${startHitSize}px` }]"
 			:aria-label="handleLabel('start')"
 			:aria-orientation="isVertical ? 'horizontal' : 'vertical'"
 			:aria-controls="startCollapsible ? `${id}-start` : undefined"
@@ -500,12 +509,13 @@ function clamp(value, min, max) {
 
 		<component
 			v-if="hasEnd"
+			v-show="endHitSize > 0"
 			:is="endCollapsible ? 'div' : 'button'"
 			:type="endCollapsible ? undefined : 'button'"
 			:role="endCollapsible ? 'separator' : undefined"
 			:tabindex="endCollapsible ? 0 : undefined"
 			:class="[handleBaseClass, handleClass, isDragging('end') && activeHandleClass]"
-			:style="trackStyle(4)"
+			:style="[trackStyle(4), { '--splitter-hit-size': `${endHitSize}px` }]"
 			:aria-label="handleLabel('end')"
 			:aria-orientation="isVertical ? 'horizontal' : 'vertical'"
 			:aria-controls="endCollapsible ? `${id}-end` : undefined"

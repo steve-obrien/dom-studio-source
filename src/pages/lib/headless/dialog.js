@@ -41,14 +41,19 @@ function getTemplate() {
 		overflow: auto;
 		padding: min(1rem, 4vw);
 	}
+	/* Establish layout during showModal(), before the host reflects open.
+	 * Otherwise a block-to-flex display transition jumps at its midpoint. */
+	dialog[open] {
+		display: var(--dom-dialog-display, block);
+	}
 	dialog:focus,
 	dialog:focus-visible {
 		outline: none;
 	}
 	dialog::backdrop {
-		background: rgba(0, 0, 0, 0.5);
-		backdrop-filter: blur(4px);
-		-webkit-backdrop-filter: blur(4px);
+		background: var(--dom-dialog-backdrop-background, rgba(0, 0, 0, 0.5));
+		backdrop-filter: var(--dom-dialog-backdrop-filter, blur(4px));
+		-webkit-backdrop-filter: var(--dom-dialog-backdrop-filter, blur(4px));
 		opacity: 0;
 		transition:
 			opacity var(--dom-dialog-backdrop-duration, 140ms) ease,
@@ -63,6 +68,9 @@ function getTemplate() {
 	}
 	@starting-style {
 		dialog[open]::backdrop { opacity: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		dialog::backdrop { transition-duration: 0s; }
 	}
 </style>
 <slot name="trigger"></slot>

@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.2.10 - 2026-11-30
+
+### Added
+
+- `DomDockLayout` for workspaces with resizable left, right, and bottom panels.
+  Panels can float over the workspace and return to their docks without losing
+  their mounted content. The package includes its Vue export, types, guide, and
+  a working review workspace example.
+- `DomAiInput` accepts files by dropping them onto the prompt or pasting a
+  screenshot. Local images appear as removable thumbnails; app-owned media
+  references can supply `thumbnailUrl` for the same presentation.
+- `DomAiInput.files` can disable local file attachments while keeping an
+  application-provided `#add` control. `DomAiInput.accept` restricts the file
+  picker, drop, and paste to selected file types.
+
+### Improved
+
+- `DomSplitterPanel` accepts separate `startHandleSize` and `endHandleSize`
+  values, including zero to hide an edge's handle in a composed layout.
+- Dialogs expose CSS variables for their surface shape, backdrop, and entry and
+  exit motion. The documentation includes frosted, glowing, and dark examples.
+  The backdrop also respects reduced-motion preferences.
+
+### Upgrade notes
+
+- Existing file attachment behavior remains enabled by default; set
+  `:files="false"` for a text-only `DomAiInput`. Its `accept` prop defaults to
+  any file type. Applications still own upload and media-library resolution.
+- No dependency or data migration is required for this release.
+
 ## 0.2.9 - 2026-11-23
 
 ### Added

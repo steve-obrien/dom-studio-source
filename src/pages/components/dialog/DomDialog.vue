@@ -389,7 +389,7 @@ defineExpose({
 		>
 			<div
 				ref="mainPanel"
-				class="skin-overlay flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl p-6 outline-none"
+				class="skin-overlay flex min-w-0 flex-1 flex-col overflow-hidden rounded-[var(--dom-dialog-radius,1rem)] p-6 outline-none"
 				:style="dialogPanelStyle"
 				:inert="companionOverlay && companionActive"
 				:aria-hidden="companionOverlay && companionActive ? 'true' : undefined"
@@ -451,27 +451,36 @@ defineExpose({
 
 <style scoped>
 .dom-dialog::part(dialog) {
+	/* Apply the flex layout as soon as the native open attribute is set,
+	 * before the host reflects it and starts the visual transition. */
+	--dom-dialog-display: flex;
+	/* Keep panel shadows inside the viewport scroll container, rather than
+	 * clipping them to a content-sized native dialog with a small padding. */
 	width: 100vw;
+	height: 100dvh;
+	flex-direction: column;
 	opacity: 0;
-	transform: translateY(10px) scale(0.96);
+	transform: var(--dom-dialog-from-transform, translateY(10px) scale(0.96));
 	transform-origin: center;
-	filter: blur(1px);
+	filter: var(--dom-dialog-from-filter, blur(1px));
 	transition:
-		opacity 180ms ease,
-		transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-		filter 180ms ease,
-		overlay 240ms allow-discrete,
-		display 240ms allow-discrete;
+		opacity var(--dom-dialog-duration, 180ms) ease,
+		transform var(--dom-dialog-duration, 240ms) var(--dom-dialog-easing, cubic-bezier(0.16, 1, 0.3, 1)),
+		filter var(--dom-dialog-duration, 180ms) ease,
+		overlay var(--dom-dialog-duration, 240ms) allow-discrete,
+		display var(--dom-dialog-duration, 240ms) allow-discrete;
 }
 
 .dom-dialog-shell {
 	position: relative;
 	display: flex;
+	flex-shrink: 0;
 	align-items: center;
 	gap: 0;
 	width: 100%;
 	max-width: var(--dom-dialog-panel-width);
 	margin-inline: auto;
+	margin-block: auto;
 	transition: max-width 280ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -549,6 +558,7 @@ defineExpose({
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.dom-dialog::part(dialog),
 	.dom-dialog-shell,
 	.dom-dialog-companion-enter-active,
 	.dom-dialog-companion-leave-active,
@@ -567,8 +577,8 @@ defineExpose({
 @starting-style {
 	.dom-dialog[open]::part(dialog) {
 		opacity: 0;
-		transform: translateY(10px) scale(0.96);
-		filter: blur(1px);
+		transform: var(--dom-dialog-from-transform, translateY(10px) scale(0.96));
+		filter: var(--dom-dialog-from-filter, blur(1px));
 	}
 }
 </style>

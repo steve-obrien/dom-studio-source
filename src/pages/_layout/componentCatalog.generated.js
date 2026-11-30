@@ -554,6 +554,53 @@ export const componentCatalog = [
 		"studio": {}
 	},
 	{
+		"id": "components/dock-layout",
+		"path": "../components/dock-layout/DomDockLayout.vue",
+		"section": "components",
+		"slug": "dock-layout",
+		"exportName": "DomDockLayout",
+		"route": "/components/dock-layout",
+		"doc": {
+			"name": "Dock layout",
+			"tag": "<DomDockLayout>",
+			"description": "A workspace with resizable left, right, and bottom docks. Panels can float above the workspace and return to their docks with their content still mounted.",
+			"icon": "M3 4h18v16H3zM8 4v16M8 15h13",
+			"slots": [
+				{
+					"name": "default",
+					"description": "Central workspace content."
+				},
+				{
+					"name": "left",
+					"description": "Content for an optional left dock."
+				},
+				{
+					"name": "right",
+					"description": "Content for an optional right dock."
+				},
+				{
+					"name": "bottom",
+					"description": "Content for an optional bottom dock."
+				}
+			],
+			"keyboard": [
+				{
+					"keys": "Arrow keys",
+					"action": "Resize from a focused dock divider or floating resize control. Hold Shift for larger steps."
+				},
+				{
+					"keys": "Enter",
+					"action": "Collapse or restore a dock from its focused divider."
+				},
+				{
+					"keys": "Escape",
+					"action": "Return a floating panel to its dock when focus is inside the panel."
+				}
+			]
+		},
+		"studio": {}
+	},
+	{
 		"id": "components/drawer",
 		"path": "../components/drawer/DomDrawer.vue",
 		"section": "components",

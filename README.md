@@ -132,6 +132,11 @@ See `/components/desktop-layout` for the component contract and
 calendar demo. `examples/electron-desktop` hosts the same preview in an isolated
 native development window; its README contains setup and scope.
 
+`DomDockLayout` gives a bounded workspace left, right, and bottom docks that can
+resize, collapse, float, and return without unmounting their content. Use named
+slots for the docks and `panels` for titles and sizes. See
+`/components/dock-layout` for a working review workspace.
+
 ## Mobile app layout
 
 `DomAppShell` and `DomAppStack` fill `100dvh` by default. Use a CSS length such as

@@ -200,6 +200,9 @@ const manualPropTypes = {
 		conversations: 'Array<AgentChatConversation>',
 		agents: 'Array<AgentChatAgent>',
 	},
+	DomDockLayout: {
+		panels: "Partial<Record<'left' | 'right' | 'bottom', DockPanelOptions>>",
+	},
 	DomDialogStack: {
 		dialogs: 'Array<DialogOptions & { id: string }> | Ref<Array<DialogOptions & { id: string }>>',
 	},
@@ -331,6 +334,7 @@ const manualPropTypes = {
  */
 const jsdocTypedefSources = [
 	{ file: 'src/pages/components/ai-input/DomAiInput.vue' },
+	{ file: 'src/pages/components/dock-layout/DomDockLayout.vue' },
 	{
 		file: 'src/pages/data/data-grid/DomDataGrid.vue',
 		openTypes: ['DataGridColumn', 'DataGridSortRule', 'DataGridSort'],

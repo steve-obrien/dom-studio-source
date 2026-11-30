@@ -32,6 +32,8 @@ import CompanionAssistant from './examples/CompanionAssistant.vue';
 import CompanionAssistantSrc from './examples/CompanionAssistant.vue?raw';
 import CompanionReference from './examples/CompanionReference.vue';
 import CompanionReferenceSrc from './examples/CompanionReference.vue?raw';
+import ChromeEffects from './examples/ChromeEffects.vue';
+import ChromeEffectsSrc from './examples/ChromeEffects.vue?raw';
 
 const doc = DomDialog.__doc;
 const lifecycleSource = `<script setup>
@@ -86,6 +88,44 @@ function resetDialogData() {
 					title="Dialog playground"
 					description="Edit any prop on the right — open the dialog with the trigger to preview title, description, and footer actions. Source shows the SFC you would write; Data shows the live props object."
 				/>
+			</DocSection>
+
+			<DocSection eyebrow="Look & feel" title="Surface, light, and motion">
+				<Example
+					:source="ChromeEffectsSrc"
+					filename="ChromeEffects.vue"
+					description="Three treatments for the dialog itself: frosted glass, an aurora glow, and a cinematic dark surface. Open each to compare the chrome, backdrop, shadows, and entry/exit motion with the same content."
+				>
+					<ChromeEffects />
+				</Example>
+			</DocSection>
+
+			<DocSection eyebrow="Styling" title="Make the chrome your own">
+				<p class="text-sm leading-relaxed text-muted-fg">
+					Set CSS custom properties on a DomDialog instance to give it its own surface and motion.
+					The existing skin-overlay tokens control the panel’s fill, border, shadow, and glass effect.
+					The dialog tokens below control its shape, native backdrop, and transition. Omit them to keep the default appearance.
+					The examples use theme colours and respect reduced-motion preferences.
+				</p>
+				<div class="mt-5 overflow-x-auto rounded-xl border border-border">
+					<table class="w-full text-left text-xs">
+						<thead class="bg-secondary/40 text-muted-fg"><tr><th scope="col" class="px-4 py-3 font-medium">CSS custom property</th><th scope="col" class="px-4 py-3 font-medium">Controls</th></tr></thead>
+						<tbody class="divide-y divide-border text-canvas-fg">
+							<tr v-for="token in [
+								{ name: '--skin-overlay-bg / --skin-overlay-bg-image', detail: 'Panel fill and layered gradients.' },
+								{ name: '--skin-overlay-border / --skin-overlay-shadow', detail: 'Panel edge, inset highlights, and outer glow.' },
+								{ name: '--skin-overlay-backdrop', detail: 'Backdrop filter through the panel surface, such as blur(32px).' },
+								{ name: '--dom-dialog-radius', detail: 'Panel corner radius. Default: 1rem.' },
+								{ name: '--dom-dialog-backdrop-background', detail: 'Page dimming, tint, or vignette. Default: 50% black.' },
+								{ name: '--dom-dialog-backdrop-filter', detail: 'Page blur and saturation. Default: blur(4px).' },
+								{ name: '--dom-dialog-from-transform', detail: 'Entry start and exit end transform. Default: translateY(10px) scale(0.96).' },
+								{ name: '--dom-dialog-from-filter', detail: 'Entry start and exit end filter. Default: blur(1px).' },
+								{ name: '--dom-dialog-duration / --dom-dialog-easing', detail: 'Panel transition timing. Defaults retain the standard 180–240ms transition.' },
+								{ name: '--dom-dialog-backdrop-duration', detail: 'Backdrop transition timing. Default: 140ms.' },
+							]" :key="token.name"><th scope="row" class="px-4 py-3 font-mono font-normal">{{ token.name }}</th><td class="min-w-56 px-4 py-3 leading-relaxed text-muted-fg">{{ token.detail }}</td></tr>
+						</tbody>
+					</table>
+				</div>
 			</DocSection>
 
 			<DocSection eyebrow="Demo" title="Delete confirmation">

@@ -29,6 +29,7 @@ export { default as DomScrollMenu } from '../../components/scroll-menu/DomScroll
 export { default as DomScrollMenuItem } from '../../components/scroll-menu/DomScrollMenuItem.vue';
 export { default as DomTreeView } from '../../components/tree-view/DomTreeView.vue';
 export { default as DomSplitterPanel } from '../../components/splitter-panel/DomSplitterPanel.vue';
+export { default as DomDockLayout } from '../../components/dock-layout/DomDockLayout.vue';
 export { default as DomStepper } from '../../components/stepper/DomStepper.vue';
 export { default as DomBreadcrumbs } from '../../components/breadcrumbs/DomBreadcrumbs.vue';
 export {
