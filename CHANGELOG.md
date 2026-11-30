@@ -1,12 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.2.11 - 2026-11-30
 
 ### Fixed
 
-- `DomTextareaComposer`, and so `DomAiInput`, no longer offers saved passwords
-  or contacts when focused: the message box and the model search are marked
-  for Apple Passwords, 1Password, LastPass, Dashlane and Bitwarden to skip.
+- `DomAiInput` and `DomTextareaComposer` mark plain-text and Markdown prompt
+  editors to suppress browser and password-manager autofill suggestions. The
+  model search field has matching hints.
+
+### Upgrade notes
+
+- No dependency or data migration is required for this release.
 
 ## 0.2.10 - 2026-11-30
 
