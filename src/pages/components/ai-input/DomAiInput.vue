@@ -156,6 +156,7 @@ const props = defineProps({
 	submitting: { type: Boolean, default: false, _edit: { description: 'Show progress and disable submission and toolbar controls while sending.' } },
 	submitDisabled: { type: Boolean, default: false, _edit: { description: 'Disable sending while the host is preparing the request.' } },
 	allowEmptySubmit: { type: Boolean, default: false, _edit: { description: 'Allow sending when the host supplies content outside the draft, such as a voice recording.' } },
+	files: { type: Boolean, default: true, _edit: { label: 'Local files', description: 'Let people attach local files with the Add files button, drag and drop, or paste. Turn off for a text-only prompt.' } },
 	accept: { type: String, default: '', _edit: { description: 'File types the picker, drop and paste accept, such as image/*. Empty accepts any file.' } },
 });
 const emit = defineEmits(['update:modelValue', 'submit']);
@@ -327,7 +328,7 @@ function accepts(file) {
  */
 function attach(files) {
 	const accepted = files.filter(accepts);
-	if (controlsDisabled.value || !accepted.length) return false;
+	if (!props.files || controlsDisabled.value || !accepted.length) return false;
 	updateDraft({ attachments: [...attachments.value, ...accepted] });
 	return true;
 }
@@ -339,7 +340,7 @@ function attach(files) {
  * @returns {void}
  */
 function dragOver(event) {
-	if (controlsDisabled.value || !event.dataTransfer?.types.includes('Files')) return;
+	if (!props.files || controlsDisabled.value || !event.dataTransfer?.types.includes('Files')) return;
 	event.preventDefault();
 	event.dataTransfer.dropEffect = 'copy';
 	dragging.value = true;
@@ -363,7 +364,7 @@ function dragLeave(event) {
  */
 function drop(event) {
 	dragging.value = false;
-	if (!event.dataTransfer?.files.length) return;
+	if (!props.files || !event.dataTransfer?.files.length) return;
 	event.preventDefault();
 	attach(Array.from(event.dataTransfer.files));
 }
@@ -476,8 +477,10 @@ function submit(text) {
 			<template #leading="{ disabled: toolbarDisabled }">
 				<div class="flex w-full min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1">
 					<slot name="add" :disabled="toolbarDisabled">
-						<input ref="fileInput" type="file" multiple hidden :accept="accept || undefined" :disabled="toolbarDisabled" @change="addFiles" />
-						<DomIconButton label="Add files" title="Add files" :disabled="toolbarDisabled" @click="openFiles" />
+						<template v-if="files">
+							<input ref="fileInput" type="file" multiple hidden :accept="accept || undefined" :disabled="toolbarDisabled" @change="addFiles" />
+							<DomIconButton label="Add files" title="Add files" :disabled="toolbarDisabled" @click="openFiles" />
+						</template>
 					</slot>
 					<DomDropdown
 						v-if="modeEnabled && layout === 'workflow'"

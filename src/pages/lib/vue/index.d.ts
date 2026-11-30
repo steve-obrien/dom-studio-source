@@ -9663,6 +9663,11 @@ export interface DomAiInputProps {
 	 */
 	allowEmptySubmit?: boolean;
 	/**
+	 * Let people attach local files with the Add files button, drag and drop, or paste. Turn off for a text-only prompt.
+	 * @default true
+	 */
+	files?: boolean;
+	/**
 	 * File types the picker, drop and paste accept, such as image/*. Empty accepts any file.
 	 * @default ''
 	 */
