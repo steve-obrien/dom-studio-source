@@ -91,6 +91,7 @@ defineOptions({
 		keyboard: [
 			{ keys: 'Enter', action: 'Send from the editor. When submitOnEnter is false, insert a newline.' },
 			{ keys: 'Shift + Enter', action: 'Insert a newline. When submitOnEnter is false, send from the editor.' },
+			{ keys: 'Cmd/Ctrl + Enter', action: 'Send from the editor, whatever submitOnEnter is set to.' },
 			{ keys: 'Escape', action: 'Dismiss the workflow menu, model picker, or Features view.' },
 			{ keys: 'Cmd/Ctrl + V', action: 'Paste copied files, such as a screenshot, as attachments. Pasted text stays in the prompt.' },
 		],
@@ -141,7 +142,7 @@ const props = defineProps({
 	submitOnEnter: {
 		type: Boolean,
 		default: true,
-		_edit: { label: 'Enter submits', description: 'When enabled, Enter sends and Shift + Enter adds a line. Turn it off to swap the shortcuts.' },
+		_edit: { label: 'Enter submits', description: 'When enabled, Enter sends and Shift + Enter adds a line. Turn it off to swap the shortcuts. Cmd/Ctrl + Enter always sends.' },
 	},
 	markdown: {
 		type: Boolean,

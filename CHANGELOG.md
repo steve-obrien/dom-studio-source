@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `DomTextareaComposer`, and so `DomAiInput` and `DomAgentConversation`, send
+  on Cmd + Enter (Ctrl + Enter on Windows and Linux) whatever `submitOnEnter`
+  is set to. Apps that make Enter add a line can now send with the shortcut
+  people know from other chat and AI tools.
+
 ## 0.2.11 - 2026-11-30
 
 ### Fixed

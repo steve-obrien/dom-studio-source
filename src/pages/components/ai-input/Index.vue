@@ -75,7 +75,7 @@ const doc = DomAiInput.__doc;
 			<DocSection title="Connect an application">
 				<ul class="max-w-3xl list-disc space-y-2 pl-5 text-sm leading-7 text-muted-fg">
 					<li>Bind the draft with <code>v-model</code>. The <code>submit</code> event includes the prompt, local <code>File</code> objects, and the selected settings. Clear the draft once the app accepts the request.</li>
-					<li>By default, Enter sends and Shift + Enter adds a line. Set <code>:submit-on-enter="false"</code> to swap the shortcuts.</li>
+					<li>By default, Enter sends and Shift + Enter adds a line. Set <code>:submit-on-enter="false"</code> to swap the shortcuts. Cmd/Ctrl + Enter sends either way.</li>
 					<li>Enable <code>markdown</code> for inline formatting. At the start of a line, type <code>-</code> and a space for a bullet, <code>[]</code> and a space for a task, or <code>#</code> and a space for a heading. The request still carries Markdown text. Checking a task writes <code>- [x]</code> into that text.</li>
 					<li>The model picker uses <code>DomMenuStack</code> inside <code>DomDropdown</code>. Choose a model with settings to slide into its Features page. Back returns to the same model search.</li>
 					<li>Use <code>model-picker="flyout"</code> for side menus. Set <code>model-placement="trailing"</code> to show the current reasoning effort near Send.</li>

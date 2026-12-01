@@ -65,6 +65,10 @@ export const componentCatalog = [
 					"action": "Insert a newline. When submitOnEnter is false, send from the editor."
 				},
 				{
+					"keys": "Cmd/Ctrl + Enter",
+					"action": "Send from the editor, whatever submitOnEnter is set to."
+				},
+				{
 					"keys": "Escape",
 					"action": "Dismiss the workflow menu, model picker, or Features view."
 				},
@@ -1976,6 +1980,10 @@ export const componentCatalog = [
 				{
 					"keys": "Shift + Enter",
 					"action": "Insert a new line."
+				},
+				{
+					"keys": "Cmd/Ctrl + Enter",
+					"action": "Submit the composer."
 				}
 			]
 		},
@@ -4701,6 +4709,10 @@ export const componentCatalog = [
 				{
 					"keys": "Shift + Enter",
 					"action": "Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback."
+				},
+				{
+					"keys": "Cmd/Ctrl + Enter",
+					"action": "Always submit with button press feedback, whatever submitOnEnter is set to."
 				}
 			]
 		},
