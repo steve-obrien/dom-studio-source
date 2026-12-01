@@ -9571,7 +9571,7 @@ export interface DomTextareaComposerProps {
 	 */
 	submitting?: boolean;
 	/**
-	 * When enabled, Enter submits and Shift + Enter adds a new line. When disabled, Enter adds a new line and Shift + Enter submits.
+	 * When enabled, Enter submits and Shift + Enter adds a new line. When disabled, Enter adds a new line and Shift + Enter submits. Cmd/Ctrl + Enter always submits.
 	 * @default true
 	 */
 	submitOnEnter?: boolean;
@@ -9673,7 +9673,7 @@ export interface DomAiInputProps {
 	 */
 	modelPlacement?: 'leading' | 'trailing';
 	/**
-	 * When enabled, Enter sends and Shift + Enter adds a line. Turn it off to swap the shortcuts.
+	 * When enabled, Enter sends and Shift + Enter adds a line. Turn it off to swap the shortcuts. Cmd/Ctrl + Enter always sends.
 	 * @default true
 	 */
 	submitOnEnter?: boolean;

@@ -30,6 +30,7 @@ defineOptions({
 		keyboard: [
 			{ keys: 'Enter', action: 'Submit with button press feedback when submitOnEnter is enabled; otherwise insert a new line.' },
 			{ keys: 'Shift + Enter', action: 'Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback.' },
+			{ keys: 'Cmd/Ctrl + Enter', action: 'Always submit with button press feedback, whatever submitOnEnter is set to.' },
 		],
 	},
 });
@@ -84,7 +85,7 @@ const props = defineProps({
 	submitOnEnter: {
 		type: Boolean,
 		default: true,
-		_edit: { group: 'Submit props', description: 'When enabled, Enter submits and Shift + Enter adds a new line. When disabled, Enter adds a new line and Shift + Enter submits.' },
+		_edit: { group: 'Submit props', description: 'When enabled, Enter submits and Shift + Enter adds a new line. When disabled, Enter adds a new line and Shift + Enter submits. Cmd/Ctrl + Enter always submits.' },
 	},
 	allowEmptySubmit: {
 		type: Boolean,
@@ -228,6 +229,7 @@ function submit(event) {
 
 /**
  * Exposes keyboard activity and applies the selected submit/newline shortcut pair.
+ * Cmd/Ctrl + Enter submits in either mode.
  *
  * @param {KeyboardEvent} event Native keydown event.
  * @returns {void}
@@ -238,7 +240,7 @@ function onKeydown(event) {
 		event.defaultPrevented
 		|| event.isComposing
 		|| event.key !== 'Enter'
-		|| event.shiftKey === props.submitOnEnter
+		|| !(event.metaKey || event.ctrlKey) && event.shiftKey === props.submitOnEnter
 	) return;
 	event.preventDefault();
 	if (event.repeat || enterHeld || !canSubmit.value) return;

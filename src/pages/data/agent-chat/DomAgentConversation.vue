@@ -171,6 +171,7 @@ defineOptions({
 		keyboard: [
 			{ keys: 'Enter', action: 'Submit the composer.' },
 			{ keys: 'Shift + Enter', action: 'Insert a new line.' },
+			{ keys: 'Cmd/Ctrl + Enter', action: 'Submit the composer.' },
 		],
 	},
 });
