@@ -5,7 +5,7 @@ import { DomButton, DomDockLayout, DomTextareaInput, DomTextInput } from '../../
 const panels = {
 	left: { title: 'Conversations', size: 228 },
 	right: { title: 'Review notes', size: 236 },
-	bottom: { title: 'Activity', size: 136 },
+	bottom: { title: 'Activity', size: 136, floatResizable: false },
 };
 const conversations = ['Design review', 'Component feedback', 'Launch checklist'];
 const active = ref(conversations[0]);
@@ -16,7 +16,7 @@ const filtered = computed(() => conversations.filter(title => title.toLowerCase(
 </script>
 
 <template>
-	<DomDockLayout :panels="panels" class="h-[27rem] w-full rounded-xl border border-border">
+	<DomDockLayout :panels="panels" icon-controls class="h-[27rem] w-full rounded-xl border border-border">
 		<template #left>
 			<div class="space-y-3 p-3">
 				<DomTextInput v-model="search" label="Search conversations" />

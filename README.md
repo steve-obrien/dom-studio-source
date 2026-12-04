@@ -133,9 +133,12 @@ calendar demo. `examples/electron-desktop` hosts the same preview in an isolated
 native development window; its README contains setup and scope.
 
 `DomDockLayout` gives a bounded workspace left, right, and bottom docks that can
-resize, collapse, float, and return without unmounting their content. Use named
-slots for the docks and `panels` for titles and sizes. See
-`/components/dock-layout` for a working review workspace.
+resize, collapse, float, and move between edges without unmounting their content.
+Floating panels retain their back-to-front focus order, and a floating panel can
+be dragged onto any edge to dock there. Use named slots for panel identities,
+`panels` for titles and sizing, and `v-model:layout` to save and restore the
+arrangement in a host app. See `/components/dock-layout` for an AI chat and live
+preview workspace.
 
 ## Mobile app layout
 

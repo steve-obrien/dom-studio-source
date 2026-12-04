@@ -452,6 +452,56 @@ export interface DockPanelOptions {
 	 * Minimum expanded docked width or height in pixels.
 	 */
 	minSize?: number;
+	/**
+	 * Allow the floating panel to resize. Defaults to true.
+	 */
+	floatResizable?: boolean;
+}
+export interface DockFloatingBounds {
+	/**
+	 * Horizontal position as a fraction of available room, from zero to one.
+	 */
+	x: number;
+	/**
+	 * Vertical position as a fraction of available room, from zero to one.
+	 */
+	y: number;
+	/**
+	 * Floating width in pixels, or null for the default width.
+	 */
+	width: number | null;
+	/**
+	 * Floating height in pixels, or null for the default height.
+	 */
+	height: number | null;
+}
+export interface DockPanelState {
+	/**
+	 * Current dock, or the return dock while floating.
+	 */
+	dock: 'left' | 'right' | 'bottom';
+	/**
+	 * Whether the panel is above the workspace.
+	 */
+	floating: boolean;
+	/**
+	 * Last floating position and size.
+	 */
+	bounds: DockFloatingBounds;
+}
+export interface DockLayoutState {
+	/**
+	 * State keyed by the source slot of each panel.
+	 */
+	panels: Partial<Record<'left' | 'right' | 'bottom', DockPanelState>>;
+	/**
+	 * Physical dock widths and bottom height in pixels.
+	 */
+	sizes: Record<'left' | 'right' | 'bottom', number>;
+	/**
+	 * Floating panel IDs from back to front.
+	 */
+	floatingOrder: Array<'left' | 'right' | 'bottom'>;
 }
 export interface DataGridColumn {
 	/**
@@ -3243,12 +3293,23 @@ export interface DomSplitterPanelSlots {
 }
 export declare const DomSplitterPanel: DomComponent<DomSplitterPanelProps, DomSplitterPanelSlots>;
 
+/** DockPanelOptions, DockFloatingBounds, DockPanelState, DockLayoutState payload types are exported from this module. */
 export interface DomDockLayoutProps {
 	/**
-	 * Optional settings keyed by left, right, or bottom. Each accepts title, size, and minSize. A named slot enables its dock.
+	 * Settings keyed by the original left, right, or bottom slot. Each accepts title, size, minSize, and floatResizable.
 	 * @default {}
 	 */
 	panels?: Partial<Record<'left' | 'right' | 'bottom', DockPanelOptions>>;
+	/**
+	 * Optional controlled layout with panel locations, floating bounds, dock sizes, and back-to-front order.
+	 * @default null
+	 */
+	layout?: DockLayoutState | null;
+	/**
+	 * Use compact icons for the panel position menu and pop out or dock action.
+	 * @default false
+	 */
+	iconControls?: boolean;
 	/**
 	 * Minimum workspace width in pixels.
 	 * @default 280
@@ -3259,6 +3320,10 @@ export interface DomDockLayoutProps {
 	 * @default 180
 	 */
 	minWorkspaceHeight?: number;
+	/**
+	 * Emitted when a panel floats, docks, moves, resizes, or comes to the front. Bind v-model:layout to save and restore the workspace.
+	 */
+	"onUpdate:layout"?: (payload: DockLayoutState) => void;
 }
 export interface DomDockLayoutSlots {
 	/**
@@ -3266,15 +3331,15 @@ export interface DomDockLayoutSlots {
 	 */
 	default?: (props: any) => any;
 	/**
-	 * Content for an optional left dock.
+	 * Panel content identified as left; it can later move to any dock.
 	 */
 	left?: (props: any) => any;
 	/**
-	 * Content for an optional right dock.
+	 * Panel content identified as right; it can later move to any dock.
 	 */
 	right?: (props: any) => any;
 	/**
-	 * Content for an optional bottom dock.
+	 * Panel content identified as bottom; it can later move to any dock.
 	 */
 	bottom?: (props: any) => any;
 	[name: string]: ((...args: Array<any>) => any) | undefined;
