@@ -140,6 +140,24 @@ export function syncFloatingScrollLock(host, panel, next, stateKey = '_scrollLoc
 	}
 }
 
+/**
+ * Close a floating panel when focus moves into an iframe outside it, such as a
+ * page preview. Clicks inside an iframe never reach the parent document, so the
+ * outside-pointer check alone leaves the panel open.
+ *
+ * @param {HTMLElement} panel Floating panel that stays open while focus is inside it.
+ * @param {() => void} close Closes the panel.
+ * @returns {() => void} Removes the listener.
+ */
+export function bindFrameFocusDismiss(panel, close) {
+	const onBlur = () => setTimeout(() => {
+		const active = document.activeElement;
+		if (active?.tagName === 'IFRAME' && !panel?.contains(active)) close();
+	});
+	window.addEventListener('blur', onBlur);
+	return () => window.removeEventListener('blur', onBlur);
+}
+
 /** Sync host state when the browser opens/closes the popover. Returns an unbind fn. */
 export function bindPopoverToggle(panel, handler) {
 	const onBeforeToggle = (e) => {

@@ -90,7 +90,7 @@ defineOptions({
 		keyboard: [
 			{ keys: 'Click trigger', action: 'Toggles the popover.' },
 			{ keys: 'Focus trigger', action: 'Opens the popover when trigger is hover.' },
-			{ keys: 'Click outside', action: 'Light-dismiss via the native popover API.' },
+			{ keys: 'Click outside', action: 'Closes the popover, including a click into an iframe such as a page preview.' },
 			{ keys: 'Esc', action: 'Closes the popover.' },
 		],
 	},
