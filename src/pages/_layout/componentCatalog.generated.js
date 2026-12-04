@@ -567,7 +567,7 @@ export const componentCatalog = [
 		"doc": {
 			"name": "Dock layout",
 			"tag": "<DomDockLayout>",
-			"description": "A workspace with resizable left, right, and bottom docks. Panels can float above the workspace and return to their docks with their content still mounted.",
+			"description": "A bounded app workspace with resizable left, right, and bottom docks. Panels can float, stack by focus, and return to any dock without losing their mounted content.",
 			"icon": "M3 4h18v16H3zM8 4v16M8 15h13",
 			"slots": [
 				{
@@ -576,15 +576,22 @@ export const componentCatalog = [
 				},
 				{
 					"name": "left",
-					"description": "Content for an optional left dock."
+					"description": "Panel content identified as left; it can later move to any dock."
 				},
 				{
 					"name": "right",
-					"description": "Content for an optional right dock."
+					"description": "Panel content identified as right; it can later move to any dock."
 				},
 				{
 					"name": "bottom",
-					"description": "Content for an optional bottom dock."
+					"description": "Panel content identified as bottom; it can later move to any dock."
+				}
+			],
+			"events": [
+				{
+					"name": "update:layout",
+					"payload": "DockLayoutState",
+					"description": "Emitted when a panel floats, docks, moves, resizes, or comes to the front. Bind v-model:layout to save and restore the workspace."
 				}
 			],
 			"keyboard": [
@@ -597,8 +604,12 @@ export const componentCatalog = [
 					"action": "Collapse or restore a dock from its focused divider."
 				},
 				{
+					"keys": "Move menu",
+					"action": "Choose a dock position or float the panel without dragging."
+				},
+				{
 					"keys": "Escape",
-					"action": "Return a floating panel to its dock when focus is inside the panel."
+					"action": "Return a floating panel to its last dock when focus is inside the panel."
 				}
 			]
 		},

@@ -8,11 +8,16 @@ import ComponentProps from '../../_layout/docs/ComponentProps.vue';
 import ComponentSlots from '../../_layout/docs/ComponentSlots.vue';
 import DomDockLayout from './DomDockLayout.vue';
 import guide from './DomDockLayout.md?guide';
+import ChatPreviewWorkspace from './examples/ChatPreviewWorkspace.vue';
+import chatPreviewSource from './examples/ChatPreviewWorkspace.vue?raw';
 import ReviewWorkspace from './examples/ReviewWorkspace.vue';
-import source from './examples/ReviewWorkspace.vue?raw';
+import reviewSource from './examples/ReviewWorkspace.vue?raw';
 
 const doc = DomDockLayout.__doc;
-const examples = { ReviewWorkspace: { component: ReviewWorkspace, source } };
+const examples = {
+	ChatPreviewWorkspace: { component: ChatPreviewWorkspace, source: chatPreviewSource },
+	ReviewWorkspace: { component: ReviewWorkspace, source: reviewSource },
+};
 </script>
 
 <template>

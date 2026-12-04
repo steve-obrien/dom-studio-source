@@ -202,6 +202,7 @@ const manualPropTypes = {
 	},
 	DomDockLayout: {
 		panels: "Partial<Record<'left' | 'right' | 'bottom', DockPanelOptions>>",
+		layout: 'DockLayoutState | null',
 	},
 	DomDialogStack: {
 		dialogs: 'Array<DialogOptions & { id: string }> | Ref<Array<DialogOptions & { id: string }>>',
@@ -344,6 +345,7 @@ const jsdocTypedefSources = [
 /** Listener payload types for documented component events. Other events receive `any`. */
 const eventPayloadTypes = {
 	DomAiInput: { 'update:modelValue': 'AiInputDraft', submit: 'AiInputRequest' },
+	DomDockLayout: { 'update:layout': 'DockLayoutState' },
 	DomDataGrid: {
 		'update:filters': 'Record<string, DataGridFilter>',
 		'update:sort': 'DataGridSort',
@@ -374,6 +376,7 @@ const defineComponentAssignments = {
 };
 
 const componentDocTypes = {
+	DomDockLayout: ['DockPanelOptions', 'DockFloatingBounds', 'DockPanelState', 'DockLayoutState'],
 	DomSwipeActions: ['SwipeAction', 'SwipeActionPayload'],
 	DomVideoFeed: ['VideoFeedItem', 'VideoFeedTrack'],
 	DomGantt: ['GanttRangePayload', 'GanttItemPayload', 'GanttItemChangePayload'],
