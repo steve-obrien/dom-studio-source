@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.2.12 - 2026-12-04
 
 ### Added
 
+- `DomDockLayout` lets users drag floating panels to the left, right, or bottom
+  dock. The active panel comes to the front, and panel content stays mounted
+  when it moves. Apps can save dock sizes, floating bounds, and stacking order
+  with `v-model:layout`.
+- Compact panel headers with `icon-controls` and optional floating resize with
+  `floatResizable`. The dock guide includes an AI chat beside a preview and a
+  review workspace with icon controls.
 - `DomTextareaComposer`, and so `DomAiInput` and `DomAgentConversation`, send
   on Cmd + Enter (Ctrl + Enter on Windows and Linux) whatever `submitOnEnter`
   is set to. Apps that make Enter add a line can now send with the shortcut
@@ -11,6 +18,8 @@
 
 ### Fixed
 
+- Resizing the bottom dock now divides the available height between the dock
+  and the workspace while keeping their outer frame at its configured height.
 - `DomPopover` and `DomDropdown` (and the `dom-popover` and `dom-dropdown`
   elements) close when someone clicks into an iframe outside the panel, such
   as a page preview. Clicks inside an iframe never reach the page, so these

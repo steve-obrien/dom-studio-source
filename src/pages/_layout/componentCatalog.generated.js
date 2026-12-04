@@ -724,6 +724,10 @@ export const componentCatalog = [
 				{
 					"keys": "Esc / Tab",
 					"action": "Close menu and return focus."
+				},
+				{
+					"keys": "Click outside",
+					"action": "Closes the menu, including a click into an iframe such as a page preview."
 				}
 			]
 		},
@@ -1131,7 +1135,7 @@ export const componentCatalog = [
 				},
 				{
 					"keys": "Click outside",
-					"action": "Light-dismiss via the native popover API."
+					"action": "Closes the popover, including a click into an iframe such as a page preview."
 				},
 				{
 					"keys": "Esc",
