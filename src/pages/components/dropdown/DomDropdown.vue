@@ -22,6 +22,7 @@ defineOptions({
 			{ keys: 'Home / End', action: 'Jump to first / last item.' },
 			{ keys: 'Enter', action: 'Select active item.' },
 			{ keys: 'Esc / Tab', action: 'Close menu and return focus.' },
+			{ keys: 'Click outside', action: 'Closes the menu, including a click into an iframe such as a page preview.' },
 		],
 	},
 });

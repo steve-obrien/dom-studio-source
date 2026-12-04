@@ -1,5 +1,6 @@
 import { DomElementBase, defineDomElement, uid, createRoving } from './base.js';
 import {
+	bindFrameFocusDismiss,
 	bindPopoverToggle,
 	bindFloatingReflow,
 	closePopoverPanel,
@@ -304,9 +305,11 @@ export class DomDropdownElement extends DomElementBase {
 			};
 			document.addEventListener('pointerdown', onPointerDown, true);
 			document.addEventListener('keydown', onKeydown, true);
+			const frameOff = bindFrameFocusDismiss(this._menu, () => this._syncOpen(false, false));
 			this._dismissOff = () => {
 				document.removeEventListener('pointerdown', onPointerDown, true);
 				document.removeEventListener('keydown', onKeydown, true);
+				frameOff();
 			};
 		});
 	}

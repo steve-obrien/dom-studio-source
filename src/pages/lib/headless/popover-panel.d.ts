@@ -12,6 +12,7 @@ export declare function readFloatingPositionOptions(host: HTMLElement, defaults?
 export declare function bindFloatingReflow(host: HTMLElement & { _reflowOff?: (() => void) | null }, panel: HTMLElement, trigger: HTMLElement, options?: FloatingPositionOptions): void;
 export declare function unbindFloatingReflow(host: HTMLElement & { _reflowOff?: (() => void) | null }): void;
 export declare function syncFloatingScrollLock(host: HTMLElement & Record<string, unknown>, panel: HTMLElement, next: boolean, stateKey?: string): void;
+export declare function bindFrameFocusDismiss(panel: HTMLElement | null, close: () => void): () => void;
 export declare function bindPopoverToggle(panel: HTMLElement, handler: (open: boolean) => void): () => void;
 export declare function lockDocumentScroll(panel?: HTMLElement | null): void;
 export declare function unlockDocumentScroll(panel?: HTMLElement | null): void;

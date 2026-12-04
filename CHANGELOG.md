@@ -9,6 +9,13 @@
   is set to. Apps that make Enter add a line can now send with the shortcut
   people know from other chat and AI tools.
 
+### Fixed
+
+- `DomPopover` and `DomDropdown` (and the `dom-popover` and `dom-dropdown`
+  elements) close when someone clicks into an iframe outside the panel, such
+  as a page preview. Clicks inside an iframe never reach the page, so these
+  panels used to stay open. New headless helper `bindFrameFocusDismiss`.
+
 ## 0.2.11 - 2026-11-30
 
 ### Fixed

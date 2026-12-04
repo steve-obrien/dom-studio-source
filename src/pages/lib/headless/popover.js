@@ -1,5 +1,6 @@
 import { DomElementBase, defineDomElement } from './base.js';
 import {
+	bindFrameFocusDismiss,
 	bindPopoverToggle,
 	bindFloatingReflow,
 	closePopoverPanel,
@@ -73,7 +74,7 @@ export class DomPopoverElement extends DomElementBase {
 		],
 		keyboard: [
 			{ keys: 'Click trigger', action: 'Toggles the panel.' },
-			{ keys: 'Click outside', action: 'Light-dismiss via the native popover API.' },
+			{ keys: 'Click outside', action: 'Closes the popover, including a click into an iframe such as a page preview.' },
 			{ keys: 'Esc', action: 'Closes the panel.' },
 		],
 		example: `<dom-popover>
@@ -125,9 +126,11 @@ export class DomPopoverElement extends DomElementBase {
 			};
 			document.addEventListener('pointerdown', onPointerDown, true);
 			document.addEventListener('keydown', onKeydown, true);
+			const frameOff = bindFrameFocusDismiss(this._panel, () => this._syncOpen(false, false));
 			this._dismissOff = () => {
 				document.removeEventListener('pointerdown', onPointerDown, true);
 				document.removeEventListener('keydown', onKeydown, true);
+				frameOff();
 			};
 		});
 	}
