@@ -4,5 +4,6 @@
 	"processes": [
 		{ "name": "web", "kind": "web", "port": 3333, "health": "/api/health", "shutdownSeconds": 30, "memoryMiB": 512, "command": ["node", "server.js"] }
 	],
-	"database": { "engine": "mariadb", "version": "12.3", "migrate": "db:migrate", "memoryMiB": 512 }
+	"database": { "engine": "mariadb", "version": "12.3", "migrate": "db:migrate", "memoryMiB": 512 },
+	"storage": { "disks": [{ "name": "blog-media", "sizeGiB": 2, "mountPath": "/storage/blog-media" }] }
 }

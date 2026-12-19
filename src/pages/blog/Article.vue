@@ -41,7 +41,9 @@ watchEffect(() => {
 	const canonical = `https://getdom.studio/blog/${currentArticle.slug}`;
 	const published = currentArticle.published_at || currentArticle.source_created_at;
 	const modified = currentArticle.updated_at || published;
-	const image = currentArticle.image_url || 'https://getdom.studio/brand-mark.svg';
+	const image = currentArticle.image_url?.startsWith('/blog-media/')
+		? `https://getdom.studio${currentArticle.image_url}`
+		: currentArticle.image_url || 'https://getdom.studio/brand-mark.svg';
 
 	const meta = [
 		{ name: 'description', content: description },
@@ -64,7 +66,7 @@ watchEffect(() => {
 		'@type': 'BlogPosting',
 		headline: currentArticle.title,
 		description,
-		image: currentArticle.image_url ? [currentArticle.image_url] : undefined,
+		image: currentArticle.image_url ? [image] : undefined,
 		datePublished: published,
 		dateModified: modified,
 		mainEntityOfPage: canonical,

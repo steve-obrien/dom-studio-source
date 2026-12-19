@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { getDb } from './db.js';
+import { archiveBlogMedia } from './blogMedia.js';
 
 const markdown = new MarkdownIt({
 	html: true,
@@ -66,16 +67,17 @@ export async function getPublishedArticleBySlug(slug) {
 }
 
 export async function publishArticles(articles, receivedAt = new Date()) {
-	const records = articles.map((article) => buildArticleRecord(article, receivedAt));
-	for (const record of records) {
-		await upsertArticleRecord(record);
+	for (const article of articles) {
+		const archived = await archiveBlogMedia(article);
+		await upsertArticleRecord(buildArticleRecord(archived, receivedAt));
 	}
 
 	return records.length;
 }
 
 export async function updateArticle(article, receivedAt = new Date()) {
-	const record = buildArticleRecord(article, receivedAt);
+	const archived = await archiveBlogMedia(article);
+	const record = buildArticleRecord(archived, receivedAt);
 	await upsertArticleRecord(record);
 	return record;
 }
