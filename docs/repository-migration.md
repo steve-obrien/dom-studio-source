@@ -63,8 +63,9 @@ trusted publishing with the `npm-release` environment; see
 this repository, `release.yml` and `npm-release`. Do not republish an existing
 version or move an old published tag.
 
-Production site deployment remains attached to the previous repository until
-its own changeover is verified:
+Production site deployment is moving to db3 Cloud; see
+[hosting on db3](hosting-on-db3.md). Until that changeover is verified it
+remains attached to the previous repository:
 
 1. Restore and review the deployment workflow in this repository and configure
 	its `production` environment.

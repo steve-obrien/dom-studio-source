@@ -11,7 +11,7 @@ const baseConnection = databaseUrl
 		port: Number(envFirst(['DB_PORT', 'DATABASE_PORT'], 3306)),
 		user: envFirst(['DB_USER', 'DATABASE_USER'], 'root'),
 		password: envFirst(['DB_PASSWORD', 'DATABASE_PASSWORD']),
-		database: envFirst(['DB_NAME', 'DATABASE_NAME'], 'getdom_studio'),
+		database: envFirst(['DB_NAME', 'DB_DATABASE', 'DATABASE_NAME'], 'getdom_studio'),
 	};
 
 export default {
