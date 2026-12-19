@@ -24,6 +24,8 @@ export default {
 	migrations: {
 		directory: './server/db/migrations',
 		tableName: 'knex_migrations',
+		// A full legacy replica retains private-app migrations whose files are kept in the private repository.
+		disableMigrationsListValidation: process.env.DOM_STUDIO_LEGACY_DATABASE === '1',
 	},
 };
 

@@ -1,10 +1,10 @@
 import { publishArticles, updateArticle, validateOutrankArticle } from '../../lib/blog.js';
 
 /**
- * Processes authenticated article publication events sent by Outrank.
+ * Processes authenticated article publication events sent by GrowthScout.
  *
  * Supported event types:
- * - `publish_articles` validates and publishes every article in `data.articles`.
+ * - `article.publish` validates and publishes every article in `data.articles`.
  * - `update_article` validates and updates the article in `data.article`.
  *
  * @param {import('express').Request} req HTTP request containing the bearer token and webhook payload.
@@ -15,7 +15,7 @@ export async function post(req, res) {
 	const expectedToken = process.env.OUTRANK_WEBHOOK_ACCESS_TOKEN || '';
 	if (!expectedToken) {
 		res.status(503);
-		return { error: 'Outrank webhook is not configured.' };
+		return { error: 'GrowthScout webhook is not configured.' };
 	}
 
 	if (!validateBearerToken(req, expectedToken)) {
@@ -23,7 +23,8 @@ export async function post(req, res) {
 		return { error: 'Invalid access token.' };
 	}
 
-	const { eventType, data } = req.body || {};
+	const { event_type: currentEventType, eventType: legacyEventType, data } = req.body || {};
+	const eventType = currentEventType ?? legacyEventType;
 	if (eventType === 'article.publish') {
 		const articles = Array.isArray(data?.articles) ? data.articles : [];
 		const error = articles.map(validateOutrankArticle).find(Boolean);
@@ -37,7 +38,7 @@ export async function post(req, res) {
 		return { message: 'Webhook processed successfully.', count, urls };
 	}
 
-	if (eventType === 'article.update') {
+	if (eventType === 'update_article' || eventType === 'article.update') {
 		const article = data?.article;
 		const error = validateOutrankArticle(article);
 		if (error) {
@@ -50,7 +51,7 @@ export async function post(req, res) {
 	}
 
 	res.status(400);
-	return { error: 'Unsupported Outrank event_type.' };
+	return { error: 'Unsupported GrowthScout event_type.' };
 }
 
 /**
