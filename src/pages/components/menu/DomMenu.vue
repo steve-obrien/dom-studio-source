@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import '../../lib/headless/menu.js';
 import { provideMenuContext, useParentMenuContext } from './menuContext.js';
 import { positionSubmenuPanel } from './menuPlacement.js';
 import {
@@ -71,8 +72,7 @@ provideMenuContext({
 	},
 });
 
-onMounted(async () => {
-	await import('../../lib/headless/menu.js');
+onMounted(() => {
 	root.value?.addEventListener('dom:select', (event) => emitSelect({
 		value: event.detail.value,
 		item: itemForValue(event.detail.value) || event.detail.item,

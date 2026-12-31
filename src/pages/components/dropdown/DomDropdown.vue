@@ -1,5 +1,7 @@
 <script setup>
-import { computed, nextTick, onMounted, ref, shallowRef, useId, useSlots } from 'vue';
+import { computed, onMounted, ref, shallowRef, useId, useSlots } from 'vue';
+// A trigger must accept input on its first rendered frame, even on a cold load.
+import '../../lib/headless/dropdown.js';
 import { resolveFloatingTeleportTarget } from '../../lib/vue/floatingTeleportTarget.js';
 
 defineOptions({
@@ -67,6 +69,11 @@ const props = defineProps({
 			description: 'Preferred side before collision handling.',
 		},
 	},
+	offset: {
+		type: Number,
+		default: 4,
+		_edit: { description: 'Gap between the button and the open panel in pixels.' },
+	},
 	collisionPadding: {
 		type: Number,
 		default: 8,
@@ -75,7 +82,7 @@ const props = defineProps({
 	floatingMode: {
 		type: String,
 		default: 'viewport',
-		_edit: { options: ['viewport', 'anchor'], description: 'viewport keeps the menu inside the browser; anchor keeps it attached while scrolling.' },
+		_edit: { options: ['viewport', 'anchor'], description: 'Viewport mode scrolls tall menus within the space on the chosen side. Anchor mode keeps the panel attached while scrolling.' },
 	},
 	lockScroll: {
 		type: Boolean,
@@ -130,11 +137,9 @@ const slots = useSlots();
 const hasDefaultPanel = computed(() => Boolean(slots.default && !slots.panel));
 const hasCustomPanel = computed(() => Boolean(slots.panel || slots.default));
 
-onMounted(async () => {
+onMounted(() => {
 	teleportTarget.value = resolveFloatingTeleportTarget(root.value);
 	isMounted.value = true;
-	await nextTick();
-	await import('../../lib/headless/dropdown.js');
 	root.value?.addEventListener('dom:select', (e) => emit('select', e.detail.value));
 });
 
@@ -211,7 +216,7 @@ defineExpose({
 		ref="root"
 		:data-menu-id="menuId"
 		:align="align"
-		:offset="4"
+		:offset="offset"
 		:placement="placement"
 		:collision-padding="collisionPadding"
 		:floating-mode="floatingMode"
@@ -220,6 +225,7 @@ defineExpose({
 	>
 		<button
 			slot="trigger"
+			class="pointer-coarse:active:duration-0"
 			type="button"
 			:disabled="disabled || null"
 			:class="triggerClass || 'skin-control inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition hover:brightness-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed disabled:opacity-50'"

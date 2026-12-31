@@ -164,6 +164,9 @@ export class DomDropdownElement extends DomElementBase {
 		if (!this._menu.classList.contains('dom-dropdown-menu')) {
 			this._menu.classList.add('dom-dropdown-menu');
 		}
+		// The panel may be teleported. Keep dropdown defaults off other floating
+		// controls that share the menu skin, such as a searchable select.
+		this._menu.setAttribute('data-dom-dropdown-panel', '');
 		preparePopoverPanel(this._menu, this._trigger);
 		this._menu.setAttribute('popover', 'manual');
 		this._unbindToggle?.();

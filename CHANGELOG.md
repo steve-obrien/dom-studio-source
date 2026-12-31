@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.13 - 2026-12-31
+
+### Fixed
+
+- `DomDropdown` and `DomMenu` now handle the first tap or key press as soon as
+  they render, even when the page loads over a slow connection.
+- Tall viewport dropdowns scroll within the space available above or below
+  their button. Set the new `offset` prop to change the default 4 px gap.
+- Touch dropdowns start opening immediately, with a 140 ms scale and fade
+  from the button edge. Reduced motion skips the animation.
+
+Existing imports and dependencies work unchanged.
+
 ## 0.2.12 - 2026-12-04
 
 ### Added

@@ -314,6 +314,23 @@ export function ensurePopoverPanelStyles() {
 			overflow: visible;
 			padding: 0;
 		}
+
+		:where(dom-dropdown > [slot="trigger"], dom-dropdown > [data-trigger], [data-dom-dropdown-panel] [role^="menuitem"]) {
+			touch-action: manipulation;
+		}
+
+		/* Constrain the border box, including custom panel padding. An open
+		   flyout needs to paint beyond its parent menu. */
+		:where([data-dom-dropdown-panel][data-floating-mode="viewport"]) {
+			box-sizing: border-box;
+			max-height: var(--dom-floating-available-height);
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+
+		:where([data-dom-dropdown-panel]:has([data-dom-menu-submenu-panel])) {
+			overflow: visible;
+		}
 	}
 
 	[popover].dom-popover-panel:not(:popover-open),

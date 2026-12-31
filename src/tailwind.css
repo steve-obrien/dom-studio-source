@@ -376,6 +376,50 @@ dom-popover:not(:defined) > *:not([slot="trigger"]) {
 		--dom-floating-leave-transform-duration: 0ms;
 	}
 
+	/* Scale from the trigger edge. The usual 10px slide would cross a
+	   dropdown's default 4px gap, even with the panel correctly positioned. */
+	[data-dom-dropdown-panel].dom-floating-transition[data-side] {
+		--dom-floating-enter-x: 0px;
+		--dom-floating-enter-y: 0px;
+	}
+
+	[data-dom-dropdown-panel][data-side="bottom"] { transform-origin: var(--dom-popover-arrow-x) top; }
+	[data-dom-dropdown-panel][data-side="top"] { transform-origin: var(--dom-popover-arrow-x) bottom; }
+	[data-dom-dropdown-panel][data-side="left"] { transform-origin: right var(--dom-popover-arrow-y); }
+	[data-dom-dropdown-panel][data-side="right"] { transform-origin: left var(--dom-popover-arrow-y); }
+
+	/* Start on the first visible frame, including while the floating layer
+	   measures the panel. Scale away from the trigger on the resolved side. */
+	@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+		[data-dom-dropdown-panel].dom-floating-transition[data-floating-open="true"]:popover-open {
+			animation: none;
+			transition: none;
+			opacity: 1;
+			transform: none;
+		}
+
+		[data-dom-dropdown-panel][data-leaving] { visibility: hidden; pointer-events: none; }
+	}
+
+	@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+		[data-dom-dropdown-panel].dom-floating-transition[data-floating-open="true"]:popover-open {
+			animation: dom-dropdown-open 140ms ease-out;
+		}
+
+		[data-dom-dropdown-panel].dom-floating-transition[data-floating-open="true"]:popover-open[data-leaving] {
+			animation: dom-dropdown-close 90ms ease-in;
+		}
+	}
+
+	@keyframes dom-dropdown-open {
+		from { opacity: 0.4; transform: scale(0.96); }
+	}
+
+	@keyframes dom-dropdown-close {
+		from { visibility: visible; opacity: 1; }
+		to { visibility: hidden; opacity: 0; transform: scale(0.98); }
+	}
+
 	[data-invalid] .skin-input,
 	.skin-input[data-invalid] {
 		@apply border-destructive focus:border-destructive focus:ring-destructive/25;

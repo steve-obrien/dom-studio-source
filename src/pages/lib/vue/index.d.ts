@@ -1768,12 +1768,17 @@ export interface DomDropdownProps {
 	 */
 	placement?: "bottom" | "top" | "right" | "left";
 	/**
+	 * Gap between the button and the open panel in pixels.
+	 * @default 4
+	 */
+	offset?: number;
+	/**
 	 * Viewport padding used when the menu flips or shifts.
 	 * @default 8
 	 */
 	collisionPadding?: number;
 	/**
-	 * viewport keeps the menu inside the browser; anchor keeps it attached while scrolling.
+	 * Viewport mode scrolls tall menus within the space on the chosen side. Anchor mode keeps the panel attached while scrolling.
 	 * @default 'viewport'
 	 */
 	floatingMode?: "viewport" | "anchor";
