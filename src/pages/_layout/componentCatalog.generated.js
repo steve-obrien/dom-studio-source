@@ -62,7 +62,7 @@ export const componentCatalog = [
 				},
 				{
 					"keys": "Shift + Enter",
-					"action": "Insert a newline. When submitOnEnter is false, send from the editor."
+					"action": "Insert a newline. When submitOnEnter is false, send from the editor. On touch screens Shift is ignored, so Return does what Enter does."
 				},
 				{
 					"keys": "Cmd/Ctrl + Enter",
@@ -4723,7 +4723,7 @@ export const componentCatalog = [
 				},
 				{
 					"keys": "Shift + Enter",
-					"action": "Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback."
+					"action": "Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback. On touch screens Shift is ignored, so Return does what Enter does."
 				},
 				{
 					"keys": "Cmd/Ctrl + Enter",
