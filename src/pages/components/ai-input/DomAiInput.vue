@@ -90,7 +90,7 @@ defineOptions({
 		],
 		keyboard: [
 			{ keys: 'Enter', action: 'Send from the editor. When submitOnEnter is false, insert a newline.' },
-			{ keys: 'Shift + Enter', action: 'Insert a newline. When submitOnEnter is false, send from the editor.' },
+			{ keys: 'Shift + Enter', action: 'Insert a newline. When submitOnEnter is false, send from the editor. On touch screens Shift is ignored, so Return does what Enter does.' },
 			{ keys: 'Cmd/Ctrl + Enter', action: 'Send from the editor, whatever submitOnEnter is set to.' },
 			{ keys: 'Escape', action: 'Dismiss the workflow menu, model picker, or Features view.' },
 			{ keys: 'Cmd/Ctrl + V', action: 'Paste copied files, such as a screenshot, as attachments. Pasted text stays in the prompt.' },

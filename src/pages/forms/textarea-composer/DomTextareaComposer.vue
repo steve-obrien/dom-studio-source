@@ -29,7 +29,7 @@ defineOptions({
 		],
 		keyboard: [
 			{ keys: 'Enter', action: 'Submit with button press feedback when submitOnEnter is enabled; otherwise insert a new line.' },
-			{ keys: 'Shift + Enter', action: 'Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback.' },
+			{ keys: 'Shift + Enter', action: 'Insert a new line when submitOnEnter is enabled; otherwise submit with button press feedback. On touch screens Shift is ignored, so Return does what Enter does.' },
 			{ keys: 'Cmd/Ctrl + Enter', action: 'Always submit with button press feedback, whatever submitOnEnter is set to.' },
 		],
 	},
@@ -228,6 +228,17 @@ function submit(event) {
 }
 
 /**
+ * Whether the page is used by touch alone, as on a phone. On-screen keyboards report
+ * Shift when they turn on capitals by themselves, such as after a full stop, so Shift
+ * on Return is not something the person chose there.
+ *
+ * @returns {boolean} True when the main input is touch and nothing can hover.
+ */
+function touchKeyboard() {
+	return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: none) and (pointer: coarse)').matches);
+}
+
+/**
  * Exposes keyboard activity and applies the selected submit/newline shortcut pair.
  * Cmd/Ctrl + Enter submits in either mode.
  *
@@ -240,7 +251,7 @@ function onKeydown(event) {
 		event.defaultPrevented
 		|| event.isComposing
 		|| event.key !== 'Enter'
-		|| !(event.metaKey || event.ctrlKey) && event.shiftKey === props.submitOnEnter
+		|| !(event.metaKey || event.ctrlKey) && (event.shiftKey && !touchKeyboard()) === props.submitOnEnter
 	) return;
 	event.preventDefault();
 	if (event.repeat || enterHeld || !canSubmit.value) return;
