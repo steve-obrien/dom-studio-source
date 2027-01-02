@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `DomTextareaComposer`, and so `DomAiInput` and `DomAgentConversation`, ignore
+  Shift on Return on touch screens. Phone keyboards turn Shift on by themselves
+  for a capital letter, such as after a full stop, so with `submitOnEnter` off a
+  message could be sent when the person meant to start a new line. With
+  `submitOnEnter` off, Return on a phone now always adds a line and the send
+  button sends.
+
 ## 0.2.13 - 2026-12-31
 
 ### Fixed
